@@ -420,8 +420,9 @@
   "platform_customizations": {
     "custom_css": [
       "variant-swatches a:nth-child(n + 6) {display: none;}",
-      "#product-grid .card__media img {object-position: center top !important;}",
-      "#product-grid .card__media img {width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center top !important;}"
+      "/* Consistent collection image frames */#product-grid .card__inner {--ratio-percent: 133.333% !important; aspect-ratio: 3 / 4 !important; height: auto !important;}",
+      "#product-grid .card__inner::before {padding-bottom: 133.333% !important;}",
+      "/* Preserve the top of collection images */#product-grid .card__media img {width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center top !important;}"
     ]
   }
 }
