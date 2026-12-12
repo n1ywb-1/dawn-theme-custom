@@ -420,7 +420,8 @@
   "platform_customizations": {
     "custom_css": [
       "variant-swatches a:nth-child(n + 6) {display: none;}",
-      "#product-grid .card__media img {object-position: center top !important;}"
+      "#product-grid .card__media img {object-position: center top !important;}",
+      "#product-grid .card__media img {width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center top !important;}"
     ]
   }
 }
