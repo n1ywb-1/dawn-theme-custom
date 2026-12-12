@@ -419,7 +419,8 @@
   },
   "platform_customizations": {
     "custom_css": [
-      "variant-swatches a:nth-child(n + 6) {display: none;}"
+      "variant-swatches a:nth-child(n + 6) {display: none;}",
+      "#product-grid .card__media img {object-position: center top !important;}"
     ]
   }
 }
