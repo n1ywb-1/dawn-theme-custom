@@ -258,20 +258,118 @@
                     </script> {% endcomment %}
 
                     {%- liquid
-                      assign variant_url = 'FIXME'
-                      if value.variant.available and value.variant.id
-                        assign variant_url = value.variant.url
-                      else
-                        for variant in card_product.variants
-                          if variant.available and variant.option1 == value
-                            assign variant_url = variant.url
-                            break
-                          else
-                            assign variant_url = 'NOTFOUND'
-                          endif
-                        endfor
-                      endif
-                    -%}
+  assign required_size = ''
+
+  case collection.handle
+    when 'size-x-small'
+      assign required_size = 'XS'
+    when 'size-small'
+      assign required_size = 'S'
+    when 'size-medium'
+      assign required_size = 'M'
+    when 'size-large'
+      assign required_size = 'L'
+    when 'size-x-large'
+      assign required_size = 'XL'
+  endcase
+
+  assign variant_url = 'NOTFOUND'
+
+  if required_size != ''
+    assign size_index = -1
+    assign swatch_index = option.position | minus: 1
+    assign swatch_text = value | append: ''
+
+    for product_option in card_product.options_with_values
+      assign option_name = product_option.name | downcase
+      if option_name == 'size'
+        assign size_index = product_option.position | minus: 1
+        break
+      endif
+    endfor
+
+    if size_index >= 0
+      for candidate in card_product.variants
+        assign candidate_size = candidate.options[size_index]
+        assign candidate_fabric = candidate.options[swatch_index]
+
+        if candidate_size == required_size and candidate_fabric == swatch_text
+          if candidate.available and candidate.inventory_quantity > 0
+            assign variant_url = candidate.url
+            break
+          endif
+        endif
+      endfor
+    endif
+  else
+    if value.variant.available and value.variant.id
+      assign variant_url = value.variant.url
+    else
+      for candidate in card_product.variants
+        if candidate.available and candidate.option1 == value
+          assign variant_url = candidate.url
+          break
+        endif
+      endfor
+    endif
+  endif
+-%}{%- liquid
+  assign required_size = ''
+
+  case collection.handle
+    when 'size-x-small'
+      assign required_size = 'XS'
+    when 'size-small'
+      assign required_size = 'S'
+    when 'size-medium'
+      assign required_size = 'M'
+    when 'size-large'
+      assign required_size = 'L'
+    when 'size-x-large'
+      assign required_size = 'XL'
+  endcase
+
+  assign variant_url = 'NOTFOUND'
+
+  if required_size != ''
+    assign size_index = -1
+    assign swatch_index = option.position | minus: 1
+    assign swatch_text = value | append: ''
+
+    for product_option in card_product.options_with_values
+      assign option_name = product_option.name | downcase
+      if option_name == 'size'
+        assign size_index = product_option.position | minus: 1
+        break
+      endif
+    endfor
+
+    if size_index >= 0
+      for candidate in card_product.variants
+        assign candidate_size = candidate.options[size_index]
+        assign candidate_fabric = candidate.options[swatch_index]
+
+        if candidate_size == required_size and candidate_fabric == swatch_text
+          if candidate.available and candidate.inventory_quantity > 0
+            assign variant_url = candidate.url
+            break
+          endif
+        endif
+      endfor
+    endif
+  else
+    if value.variant.available and value.variant.id
+      assign variant_url = value.variant.url
+    else
+      for candidate in card_product.variants
+        if candidate.available and candidate.option1 == value
+          assign variant_url = candidate.url
+          break
+        endif
+      endfor
+    endif
+  endif
+-%}
 
                     {%- if variant_url != 'NOTFOUND' and variant_url != 'FIXME' -%} 
                       <a href="{{ variant_url }}" style="position: relative; z-index: 2">
