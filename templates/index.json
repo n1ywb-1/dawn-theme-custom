@@ -46,12 +46,13 @@
         "text_aW49Lx",
         "buttons_aRkgBK"
       ],
+      "disabled": true,
       "settings": {
         "image": "shopify://shop_images/Salaam_Clothing_Holiday_Welcome.jpg",
         "image_overlay_opacity": 0,
         "image_height": "adapt",
         "image_behavior": "none",
-        "desktop_content_position": "bottom-center",
+        "desktop_content_position": "top-center",
         "desktop_content_alignment": "center",
         "show_text_box": false,
         "color_scheme": "scheme-4",
@@ -111,12 +112,12 @@
       "name": "t:sections.collection-list.presets.name",
       "settings": {
         "title": "Collections",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_ratio": "portrait",
-        "columns_desktop": 3,
+        "columns_desktop": 6,
         "color_scheme": "",
         "show_view_all": false,
-        "columns_mobile": "1",
+        "columns_mobile": "2",
         "swipe_on_mobile": false,
         "padding_top": 36,
         "padding_bottom": 36
