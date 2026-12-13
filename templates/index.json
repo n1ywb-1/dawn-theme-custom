@@ -115,7 +115,7 @@
         "title": "Catalog",
         "heading_size": "h2",
         "image_ratio": "portrait",
-        "columns_desktop": 6,
+        "columns_desktop": 5,
         "color_scheme": "",
         "show_view_all": false,
         "columns_mobile": "2",
