@@ -112,7 +112,7 @@
       ],
       "name": "t:sections.collection-list.presets.name",
       "settings": {
-        "title": "Catalog",
+        "title": "",
         "heading_size": "h2",
         "image_ratio": "portrait",
         "columns_desktop": 5,
